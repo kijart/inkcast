@@ -1,5 +1,9 @@
 # inkcast
 
+[![GitHub Container Registry](https://img.shields.io/badge/ghcr-images-success.svg?logo=GitHub&style=plastic)](https://github.com/users/kijart/packages/container/package/inkcast)
+[![Docker Hub](https://img.shields.io/badge/dockerhub-images-success.svg?logo=Docker&style=plastic)](https://hub.docker.com/r/kijart/inkcast)
+[![Publish container image](https://github.com/kijart/inkcast/actions/workflows/publish-image.yml/badge.svg)](https://github.com/kijart/inkcast/actions/workflows/publish-image.yml)
+
 **Show web pages and images on Visionect e-ink displays, such as the Joan 6,
 without the Visionect Software Suite.**
 
@@ -10,6 +14,25 @@ the screen. One process, one TOML file: no database, no Redis, no vendor account
 
 The display protocol is implemented by [pyvisionect](https://github.com/schlarpc/pyvisionect),
 a reverse-engineered implementation of Visionect "protocol v3".
+
+## Contents
+
+- [Features](#features)
+- [Compatible displays](#compatible-displays)
+- [Requirements](#requirements)
+- [Container images](#container-images)
+- [Quick start](#quick-start)
+- [Preparing the display (once)](#preparing-the-display-once)
+- [Configuration](#configuration)
+- [How it works](#how-it-works)
+- [Status page and API](#status-page-and-api)
+- [Home Assistant](#home-assistant)
+- [Security](#security)
+- [Limitations](#limitations)
+- [Development](#development)
+- [Credits](#credits)
+- [License](#license)
+- [Disclaimer](#disclaimer)
 
 ## Features
 
@@ -42,6 +65,33 @@ size from what the display reports. Reports for other models are welcome.
 - Python 3.13+ and [uv](https://docs.astral.sh/uv/), or Docker/Podman.
 - The display on the same local network, set up once as described below.
 
+## Container images
+
+Ready-to-run images are published on every change, with headless Chromium included:
+
+| Registry                  | Image                    |
+| ------------------------- | ------------------------ |
+| GitHub Container Registry | `ghcr.io/kijart/inkcast` |
+| Docker Hub                | `kijart/inkcast`         |
+
+| Tag      | Contents                                         |
+| -------- | ------------------------------------------------ |
+| `latest` | The last commit on `master`.                     |
+| `x.y.z`  | A release, e.g. `0.1.0`. Never changes once out. |
+
+Architectures: `linux/amd64` and `linux/arm64` (e.g. Raspberry Pi 4/5 with a 64-bit OS,
+or an Apple silicon Mac with Docker Desktop or Podman).
+
+```sh
+docker run -d --name inkcast --restart unless-stopped \
+  -p 11113:11113 -p 8000:8000 \
+  -v "$PWD/config.toml:/config/config.toml:ro" \
+  ghcr.io/kijart/inkcast:latest
+```
+
+Port `11113` is where displays connect; `8000` is the status page, if `status_port = 8000`
+in `config.toml`. Podman works the same way.
+
 ## Quick start
 
 ```sh
@@ -52,15 +102,14 @@ uv run playwright install chromium
 uv run inkcast config.toml # add -v for debug logs
 ```
 
-Or in a container, with the published image (`ghcr.io/kijart/inkcast` or `kijart/inkcast` on Docker Hub):
+Or in a container, with the [published image](#container-images):
 
 ```sh
 cp config.example.toml config.toml
 docker compose up -d # or: podman compose up -d
 ```
 
-`latest` is the last commit on `master`; `x.y.z` is a release. To build the image
-locally instead, add `--build`.
+To build the image locally instead, add `--build`.
 
 When a display connects, its UUID appears in the log:
 
