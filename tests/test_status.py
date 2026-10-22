@@ -185,4 +185,4 @@ def test_page_declares_an_inline_favicon() -> None:
 def test_footer_links_to_the_repository() -> None:
     page = render_page([])
     footer = page[page.index("<footer>") : page.index("</footer>")]
-    assert '<a class="muted" href="https://github.com/kijart/inkcast" target="_blank" rel="noopener">GitHub</a>' in footer
+    assert '<a class="muted" href="https://github.com/kijart/inkcast" target="_blank" rel="noopener">Source code on GitHub</a>' in footer
