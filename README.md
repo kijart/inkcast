@@ -17,22 +17,26 @@ a reverse-engineered implementation of Visionect "protocol v3".
 
 ## Contents
 
-- [Features](#features)
-- [Compatible displays](#compatible-displays)
-- [Requirements](#requirements)
-- [Container images](#container-images)
-- [Quick start](#quick-start)
-- [Preparing the display (once)](#preparing-the-display-once)
-- [Configuration](#configuration)
-- [How it works](#how-it-works)
-- [Status page and API](#status-page-and-api)
-- [Home Assistant](#home-assistant)
-- [Security](#security)
-- [Limitations](#limitations)
-- [Development](#development)
-- [Credits](#credits)
-- [License](#license)
-- [Disclaimer](#disclaimer)
+- [inkcast](#inkcast)
+  - [Contents](#contents)
+  - [Features](#features)
+  - [Compatible displays](#compatible-displays)
+  - [Requirements](#requirements)
+  - [Container images](#container-images)
+  - [Quick start](#quick-start)
+  - [Preparing the display (once)](#preparing-the-display-once)
+  - [Configuration](#configuration)
+    - [Battery life](#battery-life)
+  - [How it works](#how-it-works)
+  - [Status page and API](#status-page-and-api)
+  - [Home Assistant](#home-assistant)
+  - [Security](#security)
+  - [Limitations](#limitations)
+  - [Development](#development)
+    - [Releasing](#releasing)
+  - [Credits](#credits)
+  - [License](#license)
+  - [Disclaimer](#disclaimer)
 
 ## Features
 
@@ -127,13 +131,31 @@ a Visionect service, so a self-hosted server cannot use it.
 
 - With the **Joan app or the Visionect Configurator**, set the server address to the
   IP of the machine running inkcast and turn encryption off.
-- Or over the **USB serial console**:
+- Or over the **USB serial console**, the display's own command shell. Connect the
+  display to a computer with a USB cable and open a serial terminal at **115200 baud,
+  8N1** (the display has an FTDI USB-to-serial chip):
+
+  | OS      | Port                                 | Open it with                                                                 |
+  | ------- | ------------------------------------ | ---------------------------------------------------------------------------- |
+  | macOS   | `ls /dev/cu.usbserial-*`             | `screen /dev/cu.usbserial-XXXX 115200` (quit: `Ctrl-A`, `K`, `y`)            |
+  | Linux   | usually `/dev/ttyUSB0`               | `screen /dev/ttyUSB0 115200` or `picocom -b 115200 /dev/ttyUSB0`             |
+  | Windows | `COMn`, under Device Manager → Ports | [PuTTY](https://www.putty.org): connection type Serial, `COMn`, speed 115200 |
+
+  On Linux your user needs access to the port (the `dialout` group, `uucp` on Arch), or
+  use `sudo`. On Windows the FTDI driver normally installs itself through Windows Update.
+
+  Press Enter until the `> ` prompt appears, then type, with the IP of the machine
+  running inkcast (the host's IP when inkcast runs in a container):
 
   ```txt
   server_tcp_set <inkcast-ip> 11113
   encryption_mode_set 0
   flash_save
   ```
+
+  `server_tcp_set` points the display to inkcast, `encryption_mode_set 0` turns
+  encryption off and `flash_save` keeps both after a restart. The firmware also prints
+  its own log lines to this console; they may interleave with what you type.
 
 ## Configuration
 
