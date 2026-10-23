@@ -1,8 +1,9 @@
 # inkcast
 
-[![GitHub Container Registry](https://img.shields.io/badge/ghcr-images-success.svg?logo=GitHub&style=plastic)](https://github.com/users/kijart/packages/container/package/inkcast)
-[![Docker Hub](https://img.shields.io/badge/dockerhub-images-success.svg?logo=Docker&style=plastic)](https://hub.docker.com/r/kijart/inkcast)
+[![GitHub Container Registry](https://img.shields.io/badge/ghcr-images-success.svg?logo=GitHub)](https://github.com/users/kijart/packages/container/package/inkcast)
+[![Docker Hub](https://img.shields.io/badge/dockerhub-images-success.svg?logo=Docker)](https://hub.docker.com/r/kijart/inkcast)
 [![Publish container image](https://github.com/kijart/inkcast/actions/workflows/publish-image.yml/badge.svg)](https://github.com/kijart/inkcast/actions/workflows/publish-image.yml)
+[![License: MIT](https://img.shields.io/github/license/kijart/inkcast)](LICENSE)
 
 **Show web pages and images on Visionect e-ink displays, such as the Joan 6,
 without the Visionect Software Suite.**
@@ -144,7 +145,7 @@ a Visionect service, so a self-hosted server cannot use it.
   On Linux your user needs access to the port (the `dialout` group, `uucp` on Arch), or
   use `sudo`. On Windows the FTDI driver normally installs itself through Windows Update.
 
-  Press Enter until the `> ` prompt appears, then type, with the IP of the machine
+  Press Enter until the `>` prompt appears, then type, with the IP of the machine
   running inkcast (the host's IP when inkcast runs in a container):
 
   ```txt
