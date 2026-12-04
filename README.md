@@ -1,4 +1,4 @@
-# inkcast
+# inkcast <!-- omit in toc -->
 
 [![GitHub Container Registry](https://img.shields.io/badge/ghcr-images-success.svg?logo=GitHub)](https://github.com/users/kijart/packages/container/package/inkcast)
 [![Docker Hub](https://img.shields.io/badge/dockerhub-images-success.svg?logo=Docker)](https://hub.docker.com/r/kijart/inkcast)
@@ -16,28 +16,26 @@ the screen. One process, one TOML file: no database, no Redis, no vendor account
 The display protocol is implemented by [pyvisionect](https://github.com/schlarpc/pyvisionect),
 a reverse-engineered implementation of Visionect "protocol v3".
 
-## Contents
+## Contents <!-- omit in toc -->
 
-- [inkcast](#inkcast)
-  - [Contents](#contents)
-  - [Features](#features)
-  - [Compatible displays](#compatible-displays)
-  - [Requirements](#requirements)
-  - [Container images](#container-images)
-  - [Quick start](#quick-start)
-  - [Preparing the display (once)](#preparing-the-display-once)
-  - [Configuration](#configuration)
-    - [Battery life](#battery-life)
-  - [How it works](#how-it-works)
-  - [Status page and API](#status-page-and-api)
-  - [Home Assistant](#home-assistant)
-  - [Security](#security)
-  - [Limitations](#limitations)
-  - [Development](#development)
-    - [Releasing](#releasing)
-  - [Credits](#credits)
-  - [License](#license)
-  - [Disclaimer](#disclaimer)
+- [Features](#features)
+- [Compatible displays](#compatible-displays)
+- [Requirements](#requirements)
+- [Container images](#container-images)
+- [Quick start](#quick-start)
+- [Preparing the display (once)](#preparing-the-display-once)
+- [Configuration](#configuration)
+  - [Battery life](#battery-life)
+- [How it works](#how-it-works)
+- [Status page and API](#status-page-and-api)
+- [Home Assistant](#home-assistant)
+- [Security](#security)
+- [Limitations](#limitations)
+- [Development](#development)
+  - [Releasing](#releasing)
+- [Credits](#credits)
+- [License](#license)
+- [Disclaimer](#disclaimer)
 
 ## Features
 
