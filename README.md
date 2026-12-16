@@ -56,9 +56,10 @@ a reverse-engineered implementation of Visionect "protocol v3".
 Displays built on Visionect's platform that speak protocol v3 and have a single
 panel. Tested with:
 
-| Display           | Firmware | Status                                       |
-| ----------------- | -------- | -------------------------------------------- |
-| Joan 6 (1024×758) | 7.3.4358 | Works: image push, sleep, status, touch mode |
+| Display           | Firmware           | Status                                                        |
+| ----------------- | ------------------ | ------------------------------------------------------------- |
+| Joan 6 (1024×758) | 7.3.4358, 7.4.4407 | Works: image push, sleep, status, touch mode                  |
+| Joan 13           | 6.11.4055          | Works, [issue #1](https://github.com/kijart/inkcast/issues/1) |
 
 Other single-panel Visionect displays are likely to work: inkcast takes the panel
 size from what the display reports. Reports for other models are welcome.
