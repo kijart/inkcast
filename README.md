@@ -432,19 +432,10 @@ uv run pytest
 
 ### Releasing
 
-Every push to `master` publishes the image as `latest`, and every `x.y.z` git tag (no
-`v` prefix) as `x.y.z`, `x.y` and `x`, to Docker Hub and the GitHub Container Registry
-([`publish-image.yml`](.github/workflows/publish-image.yml)). The tag must match the
-`version` in `pyproject.toml`:
-
-```sh
-# bump version in pyproject.toml, commit, then:
-git tag 1.2.3 && git push origin 1.2.3
-```
-
-The workflow needs a repository variable, `DOCKERHUB_USERNAME`, and a repository
-secret, `DOCKERHUB_TOKEN` (a Docker Hub access token with read/write scope). The first push to ghcr.io creates
-a private package; make it public under the package settings.
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org).
+[release-please](https://github.com/googleapis/release-please) turns them into a
+release pull request with the next version and its `CHANGELOG.md` entry. Merging it
+tags the release and publishes its [container images](#container-images).
 
 ## Credits
 
