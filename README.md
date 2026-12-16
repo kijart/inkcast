@@ -78,10 +78,12 @@ Ready-to-run images are published on every change, with headless Chromium includ
 | GitHub Container Registry | `ghcr.io/kijart/inkcast` |
 | Docker Hub                | `kijart/inkcast`         |
 
-| Tag      | Contents                                         |
-| -------- | ------------------------------------------------ |
-| `latest` | The last commit on `master`.                     |
-| `x.y.z`  | A release, e.g. `0.1.0`. Never changes once out. |
+| Tag      | Contents                                                                   |
+| -------- | -------------------------------------------------------------------------- |
+| `latest` | The last commit on `master`.                                               |
+| `x.y.z`  | A release, e.g. `0.1.0`. Never changes once out.                           |
+| `x.y`    | The latest `x.y.z` release, e.g. `0.1`.                                    |
+| `x`      | The latest `x.y.z` release, e.g. `1`. Only from `1.0.0` on, not for `0.x`. |
 
 Architectures: `linux/amd64` and `linux/arm64` (e.g. Raspberry Pi 4/5 with a 64-bit OS,
 or an Apple silicon Mac with Docker Desktop or Podman).
@@ -431,7 +433,7 @@ uv run pytest
 ### Releasing
 
 Every push to `master` publishes the image as `latest`, and every `x.y.z` git tag (no
-`v` prefix) as `x.y.z`, to Docker Hub and the GitHub Container Registry
+`v` prefix) as `x.y.z`, `x.y` and `x`, to Docker Hub and the GitHub Container Registry
 ([`publish-image.yml`](.github/workflows/publish-image.yml)). The tag must match the
 `version` in `pyproject.toml`:
 
@@ -440,8 +442,8 @@ Every push to `master` publishes the image as `latest`, and every `x.y.z` git ta
 git tag 1.2.3 && git push origin 1.2.3
 ```
 
-The workflow needs two repository secrets: `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`
-(a Docker Hub access token with read/write scope). The first push to ghcr.io creates
+The workflow needs a repository variable, `DOCKERHUB_USERNAME`, and a repository
+secret, `DOCKERHUB_TOKEN` (a Docker Hub access token with read/write scope). The first push to ghcr.io creates
 a private package; make it public under the package settings.
 
 ## Credits
