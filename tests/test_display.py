@@ -3,7 +3,7 @@ from pyvisionect.devices import Panel
 from pyvisionect.packets import StatusPacket
 from pyvisionect.session import DeviceState
 
-from inkcast.display import encode, fit_image, resolve_panel, viewport
+from inkcast.display import encode, fit_image, viewport
 
 JOAN6 = Panel(1024, 758, 1, "eink-generic")
 
@@ -27,18 +27,12 @@ def status(*records: tuple[int, int]) -> DeviceState:
     return DeviceState(device_id=bytes(16), last_status=StatusPacket(records=list(records)))
 
 
-def test_unknown_display_type_uses_reported_geometry() -> None:
+def test_joan6_panel_uses_reported_geometry() -> None:
     joan6 = status((7, 1), (8, 0x501100EB), (38, 1024), (39, 758))
 
-    panel = resolve_panel(joan6)
+    panel = joan6.panel
 
     assert (panel.width, panel.height, panel.displays) == (1024, 758, 1)
-
-
-def test_known_display_type_keeps_pyvisionect_panel() -> None:
-    known = status((7, 1), (8, 6), (38, 999), (39, 999))
-
-    assert resolve_panel(known) == known.panel
 
 
 def test_contain_letterboxes_on_white() -> None:

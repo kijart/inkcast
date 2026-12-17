@@ -1,32 +1,13 @@
 """Turn a screenshot into a frame the e-ink panel understands."""
 
 import io
-from dataclasses import replace
 
 from PIL import Image, ImageOps
 from pyvisionect.devices import Panel
 from pyvisionect.imaging import EncodedFrame, encode_frame
-from pyvisionect.session import DeviceState
 
 GRAY_4BPP = 4
 FLOYD_STEINBERG = 3
-
-
-def resolve_panel(state: DeviceState) -> Panel:
-    """The device's panel geometry.
-
-    pyvisionect maps unknown ``DisplayType`` values (e.g. the Joan 6's
-    ``0x501100EB``) to a 32" multi-panel default. A single-display device
-    also reports its own size, so trust that instead.
-    """
-    panel = state.panel
-    fields = state.last_status.fields() if state.last_status else {}
-    width, height = fields.get("DisplayWidth"), fields.get("DisplayHeight")
-    if panel.is_default and fields.get("NumberOfSupportedDisplays") == 1 and width and height:
-        return replace(
-            panel, width=width, height=height, displays=1, driver="eink-generic", is_default=False
-        )
-    return panel
 
 
 def viewport(panel: Panel, rotate: int) -> tuple[int, int]:

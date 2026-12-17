@@ -25,7 +25,7 @@ from pyvisionect.session import (
 
 from .config import DEVICE_PAGE_URL, Config, DeviceConfig
 from .device_page import render_device_page
-from .display import encode, preview_png, resolve_panel, viewport
+from .display import encode, preview_png, viewport
 from .render import Renderer
 from .status import DeviceStatus, render_page
 
@@ -67,7 +67,7 @@ class InkcastServer:
         for event in events:
             match event:
                 case DeviceConnected():
-                    log.info("%s connected (%s)", event.uuid, resolve_panel(conn.state).describe())
+                    log.info("%s connected (%s)", event.uuid, conn.state.panel.describe())
                     self._status(event.uuid).seen(event.status.fields())
                     conn.read_params([TCLV_TOUCH_MODE])
                     self._spawn(self.refresh(conn.state.device_id, force=True))
@@ -130,7 +130,7 @@ class InkcastServer:
         self, conn: DeviceConnection, uuid: str, device: DeviceConfig, *, force: bool
     ) -> None:
         device_id = conn.state.device_id
-        panel = resolve_panel(conn.state)
+        panel = conn.state.panel
         size = viewport(panel, device.rotate)
         if device.url == DEVICE_PAGE_URL:
             html = render_device_page({

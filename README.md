@@ -419,8 +419,6 @@ Run inkcast on a trusted local network and do not expose its ports to the intern
 - No firmware updates: Visionect firmware images are encrypted with keys only
   Visionect holds.
 - Touches are logged but not forwarded to the page.
-- Some displays report a panel type pyvisionect does not list yet (the Joan 6
-  reports `0x501100EB`); inkcast then uses the size the display reports.
 
 ## Development
 
