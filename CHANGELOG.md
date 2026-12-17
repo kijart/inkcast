@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/kijart/inkcast/compare/0.1.0...0.2.0) (2026-12-17)
+
+
+### Features
+
+* **status:** show the version in the footer and open the JSON API in a new tab ([66d77bf](https://github.com/kijart/inkcast/commit/66d77bf9b16890ac82b5dc8992ef116310292a2a))
+
 ## 0.1.0 (2026-12-16)
 
 
