@@ -1,4 +1,4 @@
-FROM python:3.13-slim
+FROM python:3.15-slim
 
 # uv version: keep in sync with required-version in pyproject.toml
 COPY --from=ghcr.io/astral-sh/uv:0.13 /uv /usr/local/bin/uv
