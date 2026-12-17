@@ -6,6 +6,7 @@ import re
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime, timedelta
+from importlib.metadata import version
 
 from aiohttp.test_utils import TestClient, TestServer
 from PIL import Image
@@ -186,3 +187,16 @@ def test_footer_links_to_the_repository() -> None:
     page = render_page([])
     footer = page[page.index("<footer>") : page.index("</footer>")]
     assert '<a class="muted" href="https://github.com/kijart/inkcast" target="_blank" rel="noopener">Source code on GitHub</a>' in footer
+
+
+def test_footer_links_to_the_json_api_in_a_new_tab() -> None:
+    page = render_page([])
+    footer = page[page.index("<footer>") : page.index("</footer>")]
+    assert '<a class="muted" href="/api/devices" target="_blank" rel="noopener">JSON API</a>' in footer
+
+
+def test_footer_shows_the_version() -> None:
+    page = render_page([])
+    footer = page[page.index("<footer>") : page.index("</footer>")]
+    v = version("inkcast")
+    assert f'<a class="muted" href="https://github.com/kijart/inkcast/releases/tag/{v}" target="_blank" rel="noopener">v{v}</a>' in footer

@@ -3,6 +3,7 @@
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from html import escape
+from importlib.metadata import version
 from typing import Any
 
 from .config import DeviceConfig
@@ -161,6 +162,8 @@ SCRIPT = """
 """
 
 
+VERSION = version("inkcast")
+
 FAVICON = (
     "data:image/svg+xml,"
     "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
@@ -190,8 +193,10 @@ def render_page(devices: list[dict[str, Any]]) -> str:
 {cards}
 </div>
 <footer>
-  <span>Refreshes every 30 s</span> · <a class="muted" href="/api/devices">JSON</a> ·
+  <span>Refreshes every 30 s</span> ·
+  <a class="muted" href="/api/devices" target="_blank" rel="noopener">JSON API</a> ·
   <a class="muted" href="https://github.com/kijart/inkcast" target="_blank" rel="noopener">Source code on GitHub</a> ·
+  <a class="muted" href="https://github.com/kijart/inkcast/releases/tag/{VERSION}" target="_blank" rel="noopener">v{VERSION}</a> ·
   <div class="theme" role="group" aria-label="Theme">
     <button type="button" data-value="auto">Auto</button>
     <button type="button" data-value="light">Light</button>
