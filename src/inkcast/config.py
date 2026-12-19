@@ -34,7 +34,7 @@ class Config:
     port: int = 11113
     refresh_seconds: int = 300
     settle_seconds: float = 2.0
-    status_port: int | None = None
+    status_port: int = 8000
     devices: dict[str, DeviceConfig] = field(default_factory=dict)
 
     def device(self, uuid: str) -> DeviceConfig:

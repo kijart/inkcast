@@ -95,8 +95,8 @@ docker run -d --name inkcast --restart unless-stopped \
   ghcr.io/kijart/inkcast:latest
 ```
 
-Port `11113` is where displays connect; `8000` is the status page, if `status_port = 8000`
-in `config.toml`. Podman works the same way.
+Port `11113` is where displays connect; `8000` is the status page. Podman works the same
+way.
 
 ## Quick start
 
@@ -166,7 +166,6 @@ a Visionect service, so a self-hosted server cannot use it.
 ```toml
 default_url = "http://example.com" # for displays not listed below
 refresh_seconds = 300
-status_port = 8000
 
 [devices."00112233-4455-6677-8899-gghhiijjkkll"]
 name = "Kitchen"
@@ -183,7 +182,7 @@ sleep_minutes = 60
 | `port`            | `11113`          | Port displays connect to (the Visionect default).                                                                 |
 | `refresh_seconds` | `300`            | How often connected displays are re-rendered. The image is only sent if it changed. Each display can override it. |
 | `settle_seconds`  | `2.0`            | Wait after a page loads, so client-side widgets can draw.                                                         |
-| `status_port`     | off              | Port of the status page and JSON API.                                                                             |
+| `status_port`     | `8000`           | Port of the status page and JSON API. `0` turns them off, `/health` included.                                     |
 
 `about:device` shows the display's name, UUID, battery, signal quality, temperature, humidity,
 firmware, wake interval, refresh interval, touch mode, resolution and rotation. It has no clock and rounds the
@@ -237,7 +236,7 @@ Logs use UTC timestamps.
 
 ## Status page and API
 
-With `status_port = 8000`:
+On `status_port` (`8000` by default):
 
 | URL                                                     |                                                                                                                                                                                          |
 | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -14,7 +14,7 @@ refresh_seconds = 300
 # Wait after the page loads so client-side widgets can draw.
 settle_seconds = 2.0
 
-# Status page (HTML at / and JSON at /api/devices). Off when not set. No authentication:
+# Status page (HTML at / and JSON at /api/devices). 0 turns it off. No authentication:
 # keep it on your local network.
 status_port = 8000
 

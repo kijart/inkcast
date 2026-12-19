@@ -18,6 +18,7 @@ def test_defaults_when_file_only_sets_default_url(tmp_path: Path) -> None:
     assert config.host == "0.0.0.0"
     assert config.port == 11113
     assert config.refresh_seconds == 300
+    assert config.status_port == 8000
 
 
 def test_default_url_is_the_device_page_when_not_set(tmp_path: Path) -> None:

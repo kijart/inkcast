@@ -2,12 +2,15 @@
 
 import asyncio
 import io
+import logging
 import re
 from collections.abc import AsyncIterator
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from datetime import UTC, datetime, timedelta
 from importlib.metadata import version
 
+import pytest
+from aiohttp import ClientSession
 from aiohttp.test_utils import TestClient, TestServer
 from PIL import Image
 from pyvisionect.devices.enums import PacketType
@@ -134,8 +137,40 @@ async def test_page_is_self_contained_and_themeable() -> None:
     assert all('href="data:' in tag for tag in re.findall(r"<link[^>]*>", html))
 
 
-async def test_status_page_is_off_by_default() -> None:
-    assert Config(default_url="http://x/").status_port is None
+@asynccontextmanager
+async def serving(status_port: int) -> AsyncIterator[int]:
+    """InkcastServer.run() in the background; yields the display port once it accepts."""
+    port = free_port()
+    config = Config(host="127.0.0.1", port=port, status_port=status_port)
+    task = asyncio.create_task(InkcastServer(config, FakeRenderer()).run())
+    try:
+        for _ in range(50):
+            try:
+                _, writer = await asyncio.open_connection("127.0.0.1", port)
+                writer.close()
+                break
+            except OSError:
+                await asyncio.sleep(0.05)
+        yield port
+    finally:
+        task.cancel()
+        with suppress(asyncio.CancelledError):
+            await task
+
+
+async def test_status_page_is_served_on_status_port() -> None:
+    status_port = free_port()
+    async with serving(status_port), ClientSession() as session:
+        async with session.get(f"http://127.0.0.1:{status_port}/health") as response:
+            assert response.status == 200
+
+
+async def test_status_port_zero_turns_the_status_page_off(caplog: pytest.LogCaptureFixture) -> None:
+    caplog.set_level(logging.INFO, logger="inkcast")
+    async with serving(status_port=0):
+        pass
+
+    assert "status page" not in caplog.text
 
 
 async def test_display_is_still_sent_an_image_with_status_page() -> None:
