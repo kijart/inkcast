@@ -47,6 +47,16 @@ async def device_json(client: TestClient, uuid: str) -> dict:
     return next(d for d in await response.json() if d["uuid"] == uuid)
 
 
+async def test_health_reports_ok() -> None:
+    config = Config(default_url="http://default/", host="127.0.0.1", port=free_port(), devices={})
+    app = InkcastServer(config, FakeRenderer())
+    async with TestClient(TestServer(app.status_app())) as client:
+        response = await client.get("/health")
+
+        assert response.status == 200
+        assert await response.json() == {"status": "ok"}
+
+
 async def test_api_reports_a_connected_display() -> None:
     devices = {UUID_STR: DeviceConfig(url="http://mine/", name="Kitchen", sleep_minutes=60)}
     async with running(devices) as client:

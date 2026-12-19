@@ -179,6 +179,7 @@ class InkcastServer:
             web.get("/", self._page),
             web.get("/api/devices", self._api),
             web.get("/devices/{uuid}/preview.png", self._preview),
+            web.get("/health", self._health),
         ])
         return app
 
@@ -202,6 +203,9 @@ class InkcastServer:
         if status is None or status.preview_png is None:
             raise web.HTTPNotFound()
         return web.Response(body=status.preview_png, content_type="image/png")
+
+    async def _health(self, request: web.Request) -> web.Response:
+        return web.json_response({"status": "ok"})
 
     def _spawn(self, coro) -> None:
         task = asyncio.create_task(coro)

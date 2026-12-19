@@ -244,6 +244,7 @@ With `status_port = 8000`:
 | `http://<inkcast-host>:8000/`                           | One card per display: current image, state, battery, signal, temperature, humidity, last and next contact, last update result and settings. Auto/light/dark theme; refreshes every 30 s. |
 | `http://<inkcast-host>:8000/api/devices`                | The same data as JSON.                                                                                                                                                                   |
 | `http://<inkcast-host>:8000/devices/<uuid>/preview.png` | What the display shows.                                                                                                                                                                  |
+| `http://<inkcast-host>:8000/health`                     | `{"status": "ok"}` while inkcast is running, for health checks.                                                                                                                          |
 
 `GET /api/devices` returns one object per display (configured displays first,
 then any other display that has connected):
