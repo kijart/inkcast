@@ -8,6 +8,8 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager, suppress
 from datetime import UTC, datetime, timedelta
 from importlib.metadata import version
+from importlib.resources import files
+from urllib.parse import unquote
 
 import pytest
 from aiohttp import ClientSession
@@ -226,6 +228,13 @@ def test_page_declares_an_inline_favicon() -> None:
     page = render_page([])
     assert '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,' in page
     assert '<h1><img src="data:image/svg+xml,' in page
+
+
+def test_favicon_is_the_logo() -> None:
+    logo = (files("inkcast") / "logo.svg").read_text()
+    favicon = re.search(r'<link rel="icon" type="image/svg\+xml" href="data:image/svg\+xml,([^"]+)"', render_page([]))
+
+    assert favicon and unquote(favicon[1]) == logo
 
 
 def test_footer_links_to_the_repository() -> None:

@@ -1,3 +1,5 @@
+<img src="src/inkcast/logo.svg" align="right" width="112" alt="inkcast logo">
+
 # inkcast <!-- omit in toc -->
 
 [![GitHub Container Registry](https://img.shields.io/badge/ghcr-images-success.svg?logo=GitHub)](https://github.com/users/kijart/packages/container/package/inkcast)

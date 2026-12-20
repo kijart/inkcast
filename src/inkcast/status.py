@@ -4,7 +4,9 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from html import escape
 from importlib.metadata import version
+from importlib.resources import files
 from typing import Any
+from urllib.parse import quote
 
 from .config import DeviceConfig
 
@@ -164,14 +166,7 @@ SCRIPT = """
 
 VERSION = version("inkcast")
 
-FAVICON = (
-    "data:image/svg+xml,"
-    "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
-    "%3Crect x='3' y='2' width='26' height='28' rx='4' fill='%23222'/%3E"
-    "%3Crect x='6' y='5' width='20' height='22' rx='1' fill='%23eee'/%3E"
-    "%3Cpath d='M9 10h14M9 15h14M9 20h9' stroke='%23222' stroke-width='2' stroke-linecap='round'/%3E"
-    "%3C/svg%3E"
-)
+FAVICON = "data:image/svg+xml," + quote((files(__package__) / "logo.svg").read_text())
 
 
 def render_page(devices: list[dict[str, Any]]) -> str:
