@@ -1,4 +1,6 @@
-<img src="src/inkcast/logo.svg" align="right" width="112" alt="inkcast logo">
+<div align="center">
+
+<img src="src/inkcast/logo.svg" width="128" alt="inkcast logo">
 
 # inkcast <!-- omit in toc -->
 
@@ -10,6 +12,8 @@
 **Show web pages and images on Visionect e-ink displays, such as the Joan 6,
 without the Visionect Software Suite.**
 
+</div>
+
 inkcast is a small self-hosted server. Your displays connect to it; it renders the
 page you choose (a [MagicMirror²](https://magicmirror.builders) dashboard, a Home
 Assistant view, any URL) with headless Chromium, or takes an image, and pushes it to
@@ -17,6 +21,8 @@ the screen. One process, one TOML file: no database, no Redis, no vendor account
 
 The display protocol is implemented by [pyvisionect](https://github.com/schlarpc/pyvisionect),
 a reverse-engineered implementation of Visionect "protocol v3".
+
+<img src="docs/images/status-page.png" alt="The status page with three displays: one showing about:device, one a weather and agenda dashboard, one a meeting room schedule. Light theme on the left, dark on the right" width="1280">
 
 ## Contents <!-- omit in toc -->
 
