@@ -100,11 +100,16 @@ or an Apple silicon Mac with Docker Desktop or Podman).
 docker run -d --name inkcast --restart unless-stopped \
   -p 11113:11113 -p 8000:8000 \
   -v "$PWD/config.toml:/config/config.toml:ro" \
+  --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges \
   ghcr.io/kijart/inkcast:latest
 ```
 
 Port `11113` is where displays connect; `8000` is the status page. Podman works the same
 way.
+
+The image runs as a non-root user (`65532`, or any other with `--user`) and only writes to
+`/tmp`, so it works with a read-only root filesystem and no capabilities. Its healthcheck
+calls `/health` on port `8000`, so it needs the status page on its default port.
 
 ## Quick start
 
@@ -116,14 +121,16 @@ uv run playwright install chromium
 uv run inkcast config.toml # add -v for debug logs
 ```
 
-Or in a container, with the [published image](#container-images):
+Or in a container:
 
 ```sh
 cp config.example.toml config.toml
+cp .env.example .env # optional: ports, bind address, user
 docker compose up -d # or: podman compose up -d
 ```
 
-To build the image locally instead, add `--build`.
+[`compose.yaml`](compose.yaml) builds the image from the repository; to use the
+[published image](#container-images) instead, uncomment its `image` line and remove `build`.
 
 When a display connects, its UUID appears in the log:
 

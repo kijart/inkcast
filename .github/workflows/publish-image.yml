@@ -61,6 +61,8 @@ jobs:
 
       - id: meta
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        env:
+          DOCKER_METADATA_ANNOTATIONS_LEVELS: manifest,index
         with:
           images: |
             docker.io/${{ vars.DOCKERHUB_USERNAME }}/inkcast
@@ -71,6 +73,12 @@ jobs:
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
             type=semver,pattern={{major}},enable=${{ !startsWith(github.ref, 'refs/tags/0.') }}
+          labels: |
+            org.opencontainers.image.title=inkcast
+            org.opencontainers.image.description=Show web pages and images on Visionect e-ink displays without the Visionect Software Suite.
+          annotations: |
+            org.opencontainers.image.title=inkcast
+            org.opencontainers.image.description=Show web pages and images on Visionect e-ink displays without the Visionect Software Suite.
 
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
@@ -80,5 +88,6 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          annotations: ${{ steps.meta.outputs.annotations }}
           cache-from: type=gha
           cache-to: type=gha,mode=max

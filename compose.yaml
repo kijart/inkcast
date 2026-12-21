@@ -1,11 +1,21 @@
+name: inkcast
+
 services:
   inkcast:
-    image: ghcr.io/kijart/inkcast:latest # or Docker Hub: kijart/inkcast:latest
+    # To use the published image instead, uncomment image and remove build.
+    # image: ghcr.io/kijart/inkcast:0.1.0 # x-release-please-version
     build: .
-    container_name: inkcast
-    restart: unless-stopped
-    ports:
-      - 11113:11113
-      - 8000:8000 # status page
     volumes:
       - ./config.toml:/config/config.toml:ro
+    ports:
+      - '${BIND_ADDRESS:-0.0.0.0}:${DISPLAY_PORT:-11113}:11113'
+      - '${BIND_ADDRESS:-0.0.0.0}:${STATUS_PORT:-8000}:8000'
+    restart: unless-stopped
+    user: '${PUID:-1000}:${PGID:-1000}'
+    cap_drop:
+      - ALL
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
