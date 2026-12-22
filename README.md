@@ -41,6 +41,7 @@ a reverse-engineered implementation of Visionect "protocol v3".
 - [Limitations](#limitations)
 - [Development](#development)
   - [Releasing](#releasing)
+- [AI assistance](#ai-assistance)
 - [Credits](#credits)
 - [License](#license)
 - [Disclaimer](#disclaimer)
@@ -453,6 +454,10 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 [release-please](https://github.com/googleapis/release-please) turns them into a
 release pull request with the next version and its `CHANGELOG.md` entry. Merging it
 tags the release and publishes its [container images](#container-images).
+
+## AI assistance
+
+This project was developed with the help of AI coding assistants, used to generate and refactor code. All code has been manually reviewed and tested; the design, decisions and responsibility remain with the author.
 
 ## Credits
 
