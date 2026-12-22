@@ -443,6 +443,9 @@ uv run playwright install chromium # the renderer tests use a real browser
 uv run pytest
 ```
 
+[CONTRIBUTING.md](CONTRIBUTING.md) covers running inkcast locally, display reports and
+the commit conventions.
+
 ### Releasing
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org).
