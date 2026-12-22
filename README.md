@@ -426,6 +426,7 @@ automation:
 - The link is unencrypted (see [Preparing the display](#preparing-the-display-once)).
 
 Run inkcast on a trusted local network and do not expose its ports to the internet.
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## Limitations
 
