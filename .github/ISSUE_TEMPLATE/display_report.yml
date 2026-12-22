@@ -1,0 +1,49 @@
+name: Display report
+description: A display model or firmware not yet in the compatible displays table, working or not.
+labels: [display]
+body:
+  - type: input
+    id: display
+    attributes:
+      label: Display
+      placeholder: 'Joan 13'
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware
+      description: Shown on the status page.
+      placeholder: '6.11.4055'
+    validations:
+      required: true
+  - type: input
+    id: panel
+    attributes:
+      label: Panel
+      description: The `connected (...)` log line when the display connects.
+      placeholder: '00112233-… connected (DISPLAY_UNKNOWN 1600x1200 (1 x 1600x1200, driver eink-generic))'
+    validations:
+      required: true
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What works
+      options:
+        - label: The image shows on the display
+        - label: The display sleeps and wakes up as configured
+        - label: The status page shows its battery, signal and firmware
+        - label: Touch mode can be turned on
+  - type: input
+    id: inkcast-version
+    attributes:
+      label: inkcast version
+      description: Shown in the status page footer, or the image tag.
+      placeholder: '0.3.0'
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything that does not work, or how the display was prepared.
