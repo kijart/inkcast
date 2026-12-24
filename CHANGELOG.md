@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/kijart/inkcast/compare/0.2.0...0.3.0) (2026-12-24)
+
+
+### Features
+
+* redesign the logo as an ink drop casting waves ([32d9412](https://github.com/kijart/inkcast/commit/32d9412462f0d8255ce395a2f842aaa503f827da))
+
 ## [0.2.0](https://github.com/kijart/inkcast/compare/0.1.0...0.2.0) (2026-12-21)
 
 
