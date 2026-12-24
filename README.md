@@ -6,6 +6,7 @@
 
 [![GitHub Container Registry](https://img.shields.io/badge/ghcr-images-success.svg?logo=GitHub)](https://github.com/users/kijart/packages/container/package/inkcast)
 [![Docker Hub](https://img.shields.io/badge/dockerhub-images-success.svg?logo=Docker)](https://hub.docker.com/r/kijart/inkcast)
+[![CI](https://github.com/kijart/inkcast/actions/workflows/ci.yml/badge.svg)](https://github.com/kijart/inkcast/actions/workflows/ci.yml)
 [![Publish container image](https://github.com/kijart/inkcast/actions/workflows/publish-image.yml/badge.svg)](https://github.com/kijart/inkcast/actions/workflows/publish-image.yml)
 [![License: MIT](https://img.shields.io/github/license/kijart/inkcast)](LICENSE)
 

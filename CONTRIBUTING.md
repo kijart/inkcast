@@ -18,7 +18,7 @@ uv run inkcast config.toml -v          # start inkcast with debug logs
 
 The status page is then on http://localhost:8000, and displays connect on port `11113`. To try the container image, run `docker compose up --build`: [`compose.yaml`](compose.yaml) builds it from the repository.
 
-CI runs the tests and builds the image on every push to `master`. The tests use a fake display over TCP and a real headless Chromium, and never reach the network.
+CI runs the tests on every push to `master` and every pull request, and builds the image and runs it read-only, without capabilities and as a non-root user to check that it serves and renders. The tests use a fake display over TCP and a real headless Chromium, and never reach the network.
 
 ### Trying it with a display
 
