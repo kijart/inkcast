@@ -1,6 +1,6 @@
 [project]
 name = "inkcast"
-version = "0.2.0"
+version = "0.3.0"
 description = "Show web pages and images on Visionect e-ink displays (such as Joan) without the Visionect Software Suite."
 readme = "README.md"
 license = "MIT"
